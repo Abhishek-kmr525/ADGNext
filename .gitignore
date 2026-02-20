@@ -1,0 +1,20 @@
+# OS files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# IDE / Editor
+.idea/
+.vscode/
+*.sublime-*
+
+# Dependencies
+node_modules/
+
+# Build / Cache
+.cache/
+dist/
+*.log
+npm-debug.log*
