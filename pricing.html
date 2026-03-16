@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html class="no-js" lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ADGNext ERP Pricing - Dynamic plans managed from Admin panel.">
+  <meta name="author" content="ADGNext Technologies">
+  <link rel="icon" href="assets/img/favicon.png">
+  <title>ADGNext Pricing | Admin Managed Plans</title>
+  <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/css/fontawesome.min.css">
+  <link rel="stylesheet" href="assets/css/animate.css">
+  <link rel="stylesheet" href="assets/css/odometer.css">
+  <link rel="stylesheet" href="assets/css/slick.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    .adg-pricing-hero {
+      height: 640px;
+      padding: 310px 0 110px;
+      background-position: center top;
+      border-bottom: 1px solid #ebeef5;
+    }
+    .adg-pricing-hero .breadcrumb {
+      margin-top: 20px;
+    }
+    .adg-pricing-wrap {
+      background: #f5f6f8;
+      padding: 100px 0 110px;
+    }
+    .adg-pricing-title {
+      max-width: 720px;
+      margin: 0 auto 48px;
+      text-align: center;
+    }
+    .adg-pricing-title h2 {
+      font-size: 64px;
+      line-height: 1.1;
+      letter-spacing: -1px;
+      margin-bottom: 18px;
+    }
+    .adg-pricing-title p {
+      color: #6e778f;
+      font-size: 25px;
+      line-height: 1.6;
+      margin: 0;
+    }
+    .adg-plan-card {
+      border-radius: 36px;
+      border: 1px solid #d8dde8;
+      padding: 40px 42px 34px;
+      min-height: 100%;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+    .adg-plan-card.mint {
+      background: #d7f1bf;
+      border-color: #c7e6aa;
+    }
+    .adg-plan-card.light {
+      background: #ececef;
+      border-color: #d1d4dc;
+    }
+    .adg-popular {
+      position: absolute;
+      top: -28px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #f0f3f8;
+      border: 1px solid #cad2df;
+      border-radius: 999px;
+      padding: 12px;
+      width: 270px;
+    }
+    .adg-popular span {
+      display: block;
+      text-align: center;
+      background: #034538;
+      color: #fff;
+      font-size: 20px;
+      border-radius: 999px;
+      padding: 8px 0;
+      font-weight: 700;
+    }
+    .adg-plan-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: flex-start;
+      margin-bottom: 8px;
+    }
+    .adg-plan-head h3 {
+      font-size: 24px;
+      margin: 0;
+      line-height: 1.2;
+    }
+    .adg-plan-icon {
+      color: #8b2be2;
+      font-size: 44px;
+      line-height: 1;
+      margin-top: 8px;
+    }
+    .adg-plan-price {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .adg-plan-price strong {
+      font-size: 58px;
+      line-height: 0.95;
+      letter-spacing: -1px;
+    }
+    .adg-plan-price span {
+      font-size: 34px;
+      color: #6c7286;
+      font-weight: 500;
+    }
+    .adg-plan-desc {
+      color: #667085;
+      font-size: 16px;
+      line-height: 1.45;
+      margin-bottom: 24px;
+    }
+    .adg-plan-divider {
+      border-top: 1px solid rgba(17, 24, 39, 0.15);
+      margin-bottom: 26px;
+    }
+    .adg-feature-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 34px;
+      flex: 1;
+    }
+    .adg-feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 13px;
+      color: #1f2937;
+      font-size: 16px;
+    }
+    .adg-feature-list li.muted {
+      color: #7c859b;
+    }
+    .adg-feature-list i {
+      margin-top: 4px;
+      color: #51c943;
+      font-size: 18px;
+      width: 14px;
+    }
+    .adg-feature-list li.muted i {
+      color: #7c859b;
+    }
+    .adg-plan-btn {
+      width: 100%;
+      border-radius: 999px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      justify-content: center;
+      min-height: 54px;
+      background: #034538;
+      border-color: #034538;
+      color: #fff;
+      font-size: 16px;
+    }
+    .adg-plan-card.light .adg-plan-btn {
+      background: #fff;
+      border-color: #fff;
+      color: #111827;
+    }
+    .adg-plan-btn:hover {
+      opacity: 0.94;
+      color: inherit;
+    }
+    .adg-pricing-empty {
+      text-align: center;
+      color: #6b7280;
+      padding: 30px 0;
+      font-size: 18px;
+    }
+    @media (max-width: 991px) {
+      .adg-pricing-hero {
+        height: 500px;
+        padding: 230px 0 80px;
+      }
+      .adg-pricing-wrap {
+        padding: 70px 0 80px;
+      }
+      .adg-popular {
+        position: static;
+        transform: none;
+        width: 100%;
+        margin-bottom: 16px;
+      }
+      .adg-plan-card {
+        padding: 30px 24px 24px;
+      }
+      .adg-pricing-title h2 {
+        font-size: 42px;
+      }
+      .adg-plan-head h3 {
+        font-size: 24px;
+      }
+      .adg-plan-price strong {
+        font-size: 46px;
+      }
+      .adg-plan-price span,
+      .adg-plan-desc,
+      .adg-feature-list li {
+        font-size: 16px;
+      }
+      .adg-popular span {
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="cs_preloader cs_white_bg"><div class="cs_preloader_in position-relative"><span></span></div></div>
+  <div id="adgnext-header"></div>
+
+  <section class="cs_page_heading adg-pricing-hero cs_bg_filed text-center cs_gray_bg_2 position-relative overflow-hidden" data-src="assets/img/hero-bg-3.svg">
+    <div class="container">
+      <h1 class="cs_fs_64 cs_bold cs_mb_8">Our Pricing</h1>
+      <ol class="breadcrumb cs_fs_18 cs_heading_font cs_mt_20">
+        <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+        <li class="breadcrumb-item active">Pricing</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="adg-pricing-wrap">
+    <div class="container">
+      <div class="adg-pricing-title">
+        <h2 id="adg-pricing-title">Starter Plan For Everyone</h2>
+        <p id="adg-pricing-description">All the generators on the Internet tend to repeat predefined chunks as necessary, making this the first true generator on the Internet.</p>
+      </div>
+      <div class="row g-4" id="adg-pricing-grid"></div>
+      <div id="adg-pricing-empty" class="adg-pricing-empty d-none">No pricing plans available yet.</div>
+    </div>
+  </section>
+
+  <div id="adgnext-footer"></div>
+
+  <button type="button" aria-label="Scroll to top button" class="cs_scrollup cs_purple_bg cs_white_color cs_radius_100">
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 10L1.7625 11.7625L8.75 4.7875V20H11.25V4.7875L18.225 11.775L20 10L10 0L0 10Z" fill="currentColor" /></svg>
+  </button>
+
+  <script src="assets/js/components.js?v=20260306-4"></script>
+  <script>
+    (function () {
+      function escapeHtml(input) {
+        return String(input || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/\"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function renderPlans(payload) {
+        var section = payload && payload.section ? payload.section : {};
+        var plans = payload && Array.isArray(payload.plans) ? payload.plans : [];
+        var titleEl = document.getElementById('adg-pricing-title');
+        var descEl = document.getElementById('adg-pricing-description');
+        var gridEl = document.getElementById('adg-pricing-grid');
+        var emptyEl = document.getElementById('adg-pricing-empty');
+
+        if (titleEl && section.title) titleEl.textContent = section.title;
+        if (descEl && section.description) descEl.textContent = section.description;
+
+        if (!gridEl) return;
+
+        if (!plans.length) {
+          gridEl.innerHTML = '';
+          if (emptyEl) emptyEl.classList.remove('d-none');
+          return;
+        }
+
+        if (emptyEl) emptyEl.classList.add('d-none');
+
+        gridEl.innerHTML = plans.map(function (plan) {
+          var features = Array.isArray(plan.features) ? plan.features : [];
+          var featureHtml = features.map(function (feature) {
+            var included = !!feature.included;
+            return '<li class="' + (included ? '' : 'muted') + '">' +
+              '<i class="fa-solid fa-check"></i>' +
+              '<span>' + escapeHtml(feature.text || '') + '</span>' +
+            '</li>';
+          }).join('');
+
+          return '<div class="col-lg-4 col-md-6">' +
+            '<article class="adg-plan-card ' + (plan.card_style === 'light' ? 'light' : 'mint') + '">' +
+              (plan.is_popular ? '<div class="adg-popular"><span>Most Popular</span></div>' : '') +
+              '<div class="adg-plan-head">' +
+                '<h3>' + escapeHtml(plan.name || '') + '</h3>' +
+                '<i class="adg-plan-icon ' + escapeHtml(plan.icon_class || 'fa-regular fa-gem') + '"></i>' +
+              '</div>' +
+              '<div class="adg-plan-price">' +
+                '<strong>' + escapeHtml(plan.price_label || '') + '</strong>' +
+                '<span>' + escapeHtml(plan.price_suffix || '') + '</span>' +
+              '</div>' +
+              '<p class="adg-plan-desc">' + escapeHtml(plan.short_description || '') + '</p>' +
+              '<div class="adg-plan-divider"></div>' +
+              '<ul class="adg-feature-list">' + featureHtml + '</ul>' +
+              '<a class="cs_btn cs_style_1 adg-plan-btn" href="' + escapeHtml(plan.button_href || 'contact.html') + '">' +
+                '<span>' + escapeHtml(plan.button_label || 'Get Started') + '</span>' +
+                '<span class="cs_btn_icon"><i class="fa-solid fa-arrow-right"></i></span>' +
+              '</a>' +
+            '</article>' +
+          '</div>';
+        }).join('');
+      }
+
+      var fallback = {
+        section: {
+          title: 'Starter Plan For Everyone',
+          description: 'All the generators on the Internet tend to repeat predefined chunks as necessary, making this the first true generator on the Internet.'
+        },
+        plans: []
+      };
+
+      fetch('pricing-api.php', { headers: { 'Accept': 'application/json' } })
+        .then(function (response) {
+          if (!response.ok) throw new Error('Failed to fetch pricing plans');
+          return response.json();
+        })
+        .then(renderPlans)
+        .catch(function () {
+          renderPlans(fallback);
+        });
+    })();
+  </script>
+  <script src="assets/js/jquery.min.js"></script>
+  <script src="assets/js/wow.min.js"></script>
+  <script src="assets/js/jquery.slick.min.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

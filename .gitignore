@@ -1,0 +1,11 @@
+.DS_Store
+.venv-video/
+output/
+tmp/
+archive/
+__pycache__/
+*.pyc
+adgnext.sql
+adgnext.zip
+ADGNext_Website_Content.docx
+ADGNext_Website_Content.docx.pdf

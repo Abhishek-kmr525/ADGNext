@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html class="no-js" lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ADGNext Blog - Insights and product updates.">
+  <meta name="author" content="ADGNext Technologies">
+  <link rel="icon" href="assets/img/favicon.png">
+  <title>ADGNext Blog | Insights for the Modern Enterprise</title>
+  <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/css/fontawesome.min.css">
+  <link rel="stylesheet" href="assets/css/animate.css">
+  <link rel="stylesheet" href="assets/css/odometer.css">
+  <link rel="stylesheet" href="assets/css/slick.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    .adg-blog-hero {
+      height: 620px;
+      padding: 300px 0 95px;
+      border-bottom: 1px solid #ebeef5;
+    }
+    .adg-blog-list {
+      padding: 95px 0 110px;
+      background: #f5f6f8;
+    }
+    .adg-blog-intro {
+      max-width: 900px;
+      margin: 0 auto 48px;
+      text-align: center;
+    }
+    .adg-blog-intro h2 {
+      font-size: 42px;
+      margin-bottom: 14px;
+    }
+    .adg-blog-intro p {
+      font-size: 18px;
+      color: #68748a;
+      margin: 0;
+    }
+    .adg-blog-card {
+      background: #f2f4f8;
+      border: 1px solid #d5dae5;
+      border-radius: 22px;
+      padding: 16px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+    .adg-blog-thumb {
+      border-radius: 14px;
+      overflow: hidden;
+      position: relative;
+      margin-bottom: 14px;
+      height: 250px;
+      display: block;
+    }
+    .adg-blog-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .adg-blog-cat {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: #141b3d;
+      color: #fff;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .adg-blog-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      color: #667085;
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+    .adg-blog-meta i {
+      margin-right: 6px;
+    }
+    .adg-blog-title {
+      font-size: 24px;
+      line-height: 1.22;
+      margin-bottom: 10px;
+      letter-spacing: -0.4px;
+    }
+    .adg-blog-link {
+      margin-top: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 500;
+      color: #111827;
+      text-decoration: none;
+    }
+    .adg-blog-link:hover {
+      color: #551dff;
+    }
+    .adg-blog-empty {
+      text-align: center;
+      color: #6b7280;
+      font-size: 18px;
+      padding: 40px 0 0;
+    }
+    @media (max-width: 991px) {
+      .adg-blog-hero { height: 500px; padding: 230px 0 80px; }
+      .adg-blog-list { padding: 70px 0 80px; }
+      .adg-blog-intro h2 { font-size: 34px; }
+      .adg-blog-title { font-size: 22px; }
+      .adg-blog-thumb { height: 220px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="cs_preloader cs_white_bg"><div class="cs_preloader_in position-relative"><span></span></div></div>
+  <div id="adgnext-header"></div>
+
+  <section class="cs_page_heading adg-blog-hero cs_bg_filed text-center cs_gray_bg_2 position-relative overflow-hidden" data-src="assets/img/hero-bg-3.svg">
+    <div class="container">
+      <h1 class="cs_fs_64 cs_bold cs_mb_8" id="adg-blog-hero-title">Our Blog</h1>
+      <ol class="breadcrumb cs_fs_18 cs_heading_font cs_mt_20">
+        <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+        <li class="breadcrumb-item active">Blog</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="adg-blog-list">
+    <div class="container">
+      <div class="adg-blog-intro">
+        <h2 id="adg-blog-section-title">Insights for the Modern Enterprise</h2>
+        <p id="adg-blog-section-desc">ERP best practices, industry trends, product updates, and expert perspectives.</p>
+      </div>
+      <div class="row g-4" id="adg-blog-grid"></div>
+      <div id="adg-blog-empty" class="adg-blog-empty d-none">No blog posts available yet.</div>
+    </div>
+  </section>
+
+  <div id="adgnext-footer"></div>
+  <button type="button" aria-label="Scroll to top button" class="cs_scrollup cs_purple_bg cs_white_color cs_radius_100">
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 10L1.7625 11.7625L8.75 4.7875V20H11.25V4.7875L18.225 11.775L20 10L10 0L0 10Z" fill="currentColor" /></svg>
+  </button>
+
+  <script src="assets/js/components.js?v=20260306-4"></script>
+  <script>
+    (function () {
+      function esc(input) {
+        return String(input || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/\"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatDate(dateStr) {
+        var d = new Date(dateStr);
+        if (Number.isNaN(d.getTime())) return dateStr;
+        return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }).replace(' ', ' ');
+      }
+
+      function render(payload) {
+        var settings = payload && payload.settings ? payload.settings : {};
+        var posts = payload && Array.isArray(payload.posts) ? payload.posts : [];
+
+        var heroTitle = document.getElementById('adg-blog-hero-title');
+        var sectionTitle = document.getElementById('adg-blog-section-title');
+        var sectionDesc = document.getElementById('adg-blog-section-desc');
+        var grid = document.getElementById('adg-blog-grid');
+        var empty = document.getElementById('adg-blog-empty');
+
+        if (heroTitle && settings.page_heading_title) heroTitle.textContent = settings.page_heading_title;
+        if (sectionTitle && settings.section_title) sectionTitle.textContent = settings.section_title;
+        if (sectionDesc && settings.section_description) sectionDesc.textContent = settings.section_description;
+
+        if (!grid) return;
+
+        if (!posts.length) {
+          grid.innerHTML = '';
+          if (empty) empty.classList.remove('d-none');
+          return;
+        }
+
+        if (empty) empty.classList.add('d-none');
+
+        grid.innerHTML = posts.map(function (post) {
+          return '<div class="col-lg-4 col-md-6">' +
+            '<article class="adg-blog-card">' +
+              '<a href="blog-details.php?slug=' + esc(post.slug) + '" class="adg-blog-thumb" aria-label="Read blog post">' +
+                '<img src="' + esc(post.image_url) + '" alt="' + esc(post.title) + '">' +
+                '<span class="adg-blog-cat">' + esc(post.category) + '</span>' +
+              '</a>' +
+              '<div class="adg-blog-meta">' +
+                '<span><i class="fa-regular fa-user"></i>' + esc(post.author_name) + '</span>' +
+                '<span><i class="fa-solid fa-calendar-days"></i>' + esc(formatDate(post.published_on)) + '</span>' +
+              '</div>' +
+              '<h3 class="adg-blog-title"><a href="blog-details.php?slug=' + esc(post.slug) + '" style="color:inherit;text-decoration:none;">' + esc(post.title) + '</a></h3>' +
+              '<a class="adg-blog-link" href="blog-details.php?slug=' + esc(post.slug) + '"><span>Learn More</span><i class="fa-solid fa-arrow-right"></i></a>' +
+            '</article>' +
+          '</div>';
+        }).join('');
+      }
+
+      fetch('blog-api.php', { headers: { Accept: 'application/json' } })
+        .then(function (r) { if (!r.ok) throw new Error('Failed'); return r.json(); })
+        .then(render)
+        .catch(function () { render({ settings: {}, posts: [] }); });
+    })();
+  </script>
+  <script src="assets/js/jquery.min.js"></script>
+  <script src="assets/js/wow.min.js"></script>
+  <script src="assets/js/jquery.slick.min.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html class="no-js" lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ADGNext admin menu manager.">
+  <meta name="author" content="ADGNext Technologies">
+  <link rel="icon" href="assets/img/favicon.png">
+  <title>Menu Admin | ADGNext</title>
+  <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/css/fontawesome.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    .menu-admin-wrap { max-width: 960px; margin: 0 auto; }
+    .menu-admin-card { border: 1px solid #dfe3ee; border-radius: 12px; padding: 20px; background: #fff; }
+    .menu-table th, .menu-table td { vertical-align: middle; }
+    .menu-help { font-size: 14px; color: #667; }
+  </style>
+</head>
+<body>
+  <div class="cs_preloader cs_white_bg"><div class="cs_preloader_in position-relative"><span></span></div></div>
+  <div id="adgnext-header"></div>
+
+  <section class="cs_page_heading cs_bg_filed text-center cs_gray_bg_2 position-relative overflow-hidden" data-src="assets/img/hero-bg-3.svg">
+    <div class="container">
+      <h1 class="cs_fs_64 cs_bold cs_mb_8">Menu Admin Panel</h1>
+      <p class="cs_fs_20 cs_heading_color mb-0">Create and manage global website menu items.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="cs_height_80"></div>
+    <div class="container menu-admin-wrap">
+      <div class="menu-admin-card">
+        <div class="d-flex justify-content-between align-items-center cs_mb_20">
+          <h2 class="cs_fs_30 cs_semibold mb-0">Main Menu Items</h2>
+          <button id="add-row" class="cs_btn cs_style_1 cs_bg_1 cs_fs_14 cs_bold cs_white_color text-uppercase"><span>Add Item</span></button>
+        </div>
+
+        <table class="table menu-table">
+          <thead>
+            <tr>
+              <th style="width:44%">Label</th>
+              <th style="width:44%">URL (example: product.html)</th>
+              <th style="width:12%">Action</th>
+            </tr>
+          </thead>
+          <tbody id="menu-body"></tbody>
+        </table>
+
+        <div class="d-flex gap-2 mt-3">
+          <button id="save-menu" class="cs_btn cs_style_1 cs_theme_bg_4 cs_fs_14 cs_bold cs_heading_color text-uppercase"><span>Save Menu</span></button>
+          <button id="reset-menu" class="cs_btn cs_style_1 cs_outline cs_fs_14 cs_bold cs_heading_color text-uppercase"><span>Reset Default</span></button>
+        </div>
+
+        <p class="menu-help mt-3 mb-0">Saved menu is stored in this browser using localStorage key: <code>adgnext_main_menu_v1</code>.</p>
+      </div>
+    </div>
+    <div class="cs_height_80"></div>
+  </section>
+
+  <div id="adgnext-footer"></div>
+
+  <script src="assets/js/components.js?v=20260306-4"></script>
+  <script src="assets/js/jquery.min.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+    (function () {
+      var KEY = 'adgnext_main_menu_v1';
+      var defaults = [
+        { label: 'Products', href: 'product.html' },
+        { label: 'Industries', href: 'industries.html' },
+        { label: 'Why ADGNext', href: 'why-adgnext.html' },
+        { label: 'Pricing', href: 'pricing.html' },
+        { label: 'Blog', href: 'blog.html' },
+        { label: 'About Us', href: 'about.html' },
+        { label: 'Contact', href: 'contact.html' }
+      ];
+
+      function readConfig() {
+        try {
+          var raw = localStorage.getItem(KEY);
+          var parsed = raw ? JSON.parse(raw) : defaults;
+          return Array.isArray(parsed) && parsed.length ? parsed : defaults;
+        } catch (e) {
+          return defaults;
+        }
+      }
+
+      function createRow(item) {
+        var tr = document.createElement('tr');
+        tr.innerHTML = [
+          '<td><input class="form-control label-input" type="text" value="' + (item.label || '') + '"></td>',
+          '<td><input class="form-control href-input" type="text" value="' + (item.href || '') + '"></td>',
+          '<td><button class="btn btn-sm btn-outline-danger delete-row">Delete</button></td>'
+        ].join('');
+        tr.querySelector('.delete-row').addEventListener('click', function () { tr.remove(); });
+        return tr;
+      }
+
+      function renderRows(items) {
+        var body = document.getElementById('menu-body');
+        body.innerHTML = '';
+        items.forEach(function (item) { body.appendChild(createRow(item)); });
+      }
+
+      function collectRows() {
+        var rows = document.querySelectorAll('#menu-body tr');
+        var list = [];
+        rows.forEach(function (row) {
+          var label = row.querySelector('.label-input').value.trim();
+          var href = row.querySelector('.href-input').value.trim();
+          if (label && href) list.push({ label: label, href: href });
+        });
+        return list;
+      }
+
+      document.getElementById('add-row').addEventListener('click', function () {
+        document.getElementById('menu-body').appendChild(createRow({ label: '', href: '' }));
+      });
+
+      document.getElementById('save-menu').addEventListener('click', function () {
+        var list = collectRows();
+        if (!list.length) {
+          alert('Please add at least one valid menu item.');
+          return;
+        }
+        localStorage.setItem(KEY, JSON.stringify(list));
+        alert('Menu saved. Refresh any page to see updates.');
+      });
+
+      document.getElementById('reset-menu').addEventListener('click', function () {
+        localStorage.setItem(KEY, JSON.stringify(defaults));
+        renderRows(defaults);
+        alert('Menu reset to default.');
+      });
+
+      renderRows(readConfig());
+    })();
+  </script>
+</body>
+</html>
